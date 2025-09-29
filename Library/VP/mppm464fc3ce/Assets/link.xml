@@ -1,0 +1,5 @@
+<linker>
+    <assembly fullname="Unity.Services.Multiplayer">
+        <type fullname="Unity.Services.Multiplayer.SessionPlayer" preserve="all"/>
+    </assembly>
+</linker>

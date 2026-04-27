@@ -4,8 +4,6 @@ using Mapbox.Unity.Map;
 using Mapbox.Utils;
 using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 public class Database : MonoBehaviour

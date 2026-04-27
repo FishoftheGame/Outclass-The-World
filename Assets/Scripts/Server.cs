@@ -1,14 +1,8 @@
 using System.Collections.Generic;
-using System.Linq;
 using TMPro;
-using Unity.Mathematics.Geometry;
 using Unity.Netcode;
-using Unity.Services.Multiplayer;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.SceneManagement;
-using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 public class Server : NetworkBehaviour
@@ -31,10 +25,6 @@ public class Server : NetworkBehaviour
     public TMP_InputField extraHint;
     public Button sendButton;
 
-    void Awake()
-    {
-        
-    }
     void Start()
     {
         DontDestroyOnLoad(transform.gameObject);
@@ -190,7 +180,6 @@ public class Server : NetworkBehaviour
         }
         
         playerList.RefreshUI(playerStats);
-        //client.UpdatePlayerIconInListForClientsRpc(playerName, playerSpriteName);
     }
 
     private void StartRound()

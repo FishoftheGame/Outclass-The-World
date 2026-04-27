@@ -3,16 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using Mapbox.Scripts;
 using Mapbox.Unity.Map;
-using Mapbox.Unity.MeshGeneration.Factories;
 using Mapbox.Utils;
 using TMPro;
 using Unity.Netcode;
-using Unity.Services.Multiplayer;
-using Unity.Services.Relay;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using UtyRx;
 
 public class LocalGameMaster : MonoBehaviour
 {
@@ -54,10 +50,6 @@ public class LocalGameMaster : MonoBehaviour
         database = GameObject.Find("Database").GetComponent<Database>();
         if(SceneManager.GetActiveScene().name == "Game Master Interface")
             server = GameObject.Find("Server").GetComponent<Server>();
-    }
-    
-    void Start()
-    {
     }
 
     // Update is called once per frame

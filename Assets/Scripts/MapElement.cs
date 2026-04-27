@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using Mapbox.Utils;
-using UnityEngine;
 
 public class MapElement
 {

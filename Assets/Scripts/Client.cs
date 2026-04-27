@@ -1,12 +1,8 @@
-using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
-using TMPro;
 using Unity.Netcode;
 using Unity.Services.Authentication;
 using Unity.Services.Core;
-using Unity.Services.Multiplayer;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -15,15 +11,11 @@ public class Client : NetworkBehaviour
 {
     
     public Server server;
-    public Player player;
-    public MapChanger mapChanger;
-    public GameObject waitingScreen;
     public PlayerStats stats;
     public List<PlayerStats> playerStats;
     public PlayerList playerList;
     public LocalGame game;
     public Button submitButton;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     private void Awake()
     {
@@ -158,16 +150,6 @@ public class Client : NetworkBehaviour
     {
         if(GameObject.Find("Marker(Clone)"))
             server.ReceiveMarkerRpc(game.MarkerX, game.MarkerY, stats.Name.ToString(), stats.IconName.ToString(), game.time-game.currentTime);
-    }
-
-    // public void ClearPlayerFromList()
-    // {
-    //     server.ClearPlayerFromListRpc(stats.Name, NetworkManager.Singleton.LocalClientId);
-    // }
-    [Rpc(SendTo.NotServer)]
-    public void UpdatePlayerIconInListForClientsRpc(string playerName, string playerSpriteName)
-    {
-        FindAnyObjectByType<Player>().UpdatePlayerIconInList(playerName, playerSpriteName);
     }
 
     [Rpc(SendTo.NotServer)]

@@ -1,17 +1,9 @@
 using System.Collections.Generic;
-using Mapbox.Examples;
 using Mapbox.Scripts;
 using Mapbox.Unity.Map;
-using Mapbox.Unity.Utilities;
 using TMPro;
 using Unity.Netcode;
-using Unity.Services.Authentication;
-using Unity.Services.Lobbies;
-using Unity.Services.Multiplayer;
-using Unity.Services.Relay;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class LocalGame : MonoBehaviour
@@ -40,7 +32,6 @@ public class LocalGame : MonoBehaviour
     public int currentRound;
     public float time;
     public float currentTime;
-    public string hintText;
     public double MarkerX;
     public double MarkerY;
     
@@ -49,11 +40,6 @@ public class LocalGame : MonoBehaviour
     void Awake()
     {
         Player.IconInserted = false;
-    }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
     }
 
     // Update is called once per frame

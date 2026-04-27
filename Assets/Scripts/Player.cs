@@ -1,12 +1,7 @@
-
-using System;
-using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using Unity.Netcode;
 using Unity.Services.Authentication;
-using Unity.Services.Lobbies;
-using Unity.Services.Lobbies.Models;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -85,51 +80,13 @@ public class Player : MonoBehaviour
         }
     }
     
-    public void UpdatePlayerIconInList(string playerName, string playerSpriteName)
-    {
-        Debug.LogError("UpdatePlayerIconInList");
-        foreach (var listItem in playerList.GetComponentsInChildren<Transform>())
-        {
-            if (listItem.name == "Session Player List Item(Clone)")
-            {
-                var playerName2 = listItem.GetComponentInChildren<TextMeshProUGUI>().text;
-                if (playerName2 == playerName)
-                {
-                    listItem.GetComponentInChildren<Image>().sprite =
-                        Resources.Load<Sprite>("Hisa Cube Animal/Sprites/Sprites 1.0 & 1.1/" + playerSpriteName);
-                    Debug.LogError("done");
-                }
-            }
-        }
-    }
-
     private void UpdatePlayerIconInListForServer(string playerName)
     {
         client.UpdateIconInPlayerList(playerName, playerSprite.name);
     }
 
-    public void ClearPlayerList()
-    {
-        // foreach (var listItem in playerList.GetComponentsInChildren<Transform>())
-        // {
-        //     if (listItem.name == "Session Player List Item(Clone)")
-        //         listItem.gameObject.Destroy();
-        // }
-        // client.ClearPlayerFromList();
-    }
-
     public async void LeftSession()
     {
-        // var lobbies = await LobbyService.Instance.QueryLobbiesAsync(new QueryLobbiesOptions(){Filters = new List<QueryFilter>(){new QueryFilter(field: QueryFilter.FieldOptions.Name, op: QueryFilter.OpOptions.EQ, value: lobbyName.text.Substring("Lobby: ".Length))}});
-        // string lobbyId = null;
-        // foreach (var lobby in lobbies.Results)
-        // {
-        //     if (lobby.Name == lobbyName.text.Substring("Lobby: ".Length))
-        //     {
-        //         lobbyId = lobby.Id;
-        //     }
-        // }
-        // await LobbyService.Instance.RemovePlayerAsync(lobbyId, AuthenticationService.Instance.PlayerId);
        NetworkManager.Singleton.Shutdown();
        client.LeaveSession();
         foreach (var listItem in playerList.GetComponentsInChildren<Transform>())
